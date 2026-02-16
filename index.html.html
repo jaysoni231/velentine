@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+body{
+margin:0;
+font-family: 'Comic Sans MS', cursive;
+background: linear-gradient(135deg,#ff9ecf,#ffd6ec);
+height:100vh;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:#fff;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+animation:fade .6s ease;
+}
+
+.active{display:flex;}
+
+@keyframes fade{
+from{opacity:0; transform:scale(.95);}
+to{opacity:1; transform:scale(1);}
+}
+
+h1{
+font-size:3em;
+text-shadow:0 0 15px #ff3c8e;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff2f7b;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff2f7b;
+color:white;
+}
+
+.gifts{
+display:flex;
+gap:30px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.gift{
+font-size:70px;
+cursor:pointer;
+transition:.4s;
+}
+.gift:hover{transform:scale(1.2) rotate(10deg);}
+
+.box{
+background:white;
+color:#ff2f7b;
+padding:25px;
+border-radius:20px;
+width:80%;
+max-width:400px;
+box-shadow:0 0 25px rgba(0,0,0,.2);
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+color:#ff2f7b;
+animation:float 8s linear infinite;
+opacity:.6;
+}
+
+@keyframes float{
+from{transform:translateY(100vh) scale(.5);}
+to{transform:translateY(-10vh) scale(1.2);}
+}
+
+img{max-width:220px;margin:20px;}
+</style>
+
+</head>
+
+<body>
+
+<!-- floating hearts -->
+
+<script>
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=(20+Math.random()*40)+"px";
+h.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+</script>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="home">
+<h1>Will You Be My Valentine? 💖</h1>
+<button onclick="show('yesPage')">Yes 😍</button>
+<button onclick="show('noPage')">No 🙈</button>
+</div>
+
+<!-- NO PAGE -->
+
+<div class="page" id="noPage">
+<h1>I Don't Accept No 😭</h1>
+<img src="https://media.tenor.com/7xg7Y6JkEwQAAAAi/cute-bear.gif">
+<br>
+<button onclick="show('home')">Go Back</button>
+</div>
+
+<!-- YES PAGE (GIFTS) -->
+
+<div class="page" id="yesPage">
+<h1>Choose Your Gift 🎁</h1>
+<div class="gifts">
+<div class="gift" onclick="show('gift1')">🎧</div>
+<div class="gift" onclick="show('gift2')">🧁</div>
+<div class="gift" onclick="show('gift3')">💌</div>
+</div>
+</div>
+
+<!-- GIFT 1 SONG -->
+
+<div class="page" id="gift1">
+<h1>Dance Time 💃</h1>
+<img src="https://media.tenor.com/6YVZC0cXG0kAAAAi/bear-dance.gif">
+<br>
+<audio controls autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+<br>
+<button onclick="show('yesPage')">Back</button>
+</div>
+
+<!-- GIFT 2 CUPCAKE FLOWER -->
+
+<div class="page" id="gift2">
+<h1>Sweet For You 🌸</h1>
+<div style="font-size:80px;">🧁 🌹 💐</div>
+<br>
+<button onclick="show('yesPage')">Back</button>
+</div>
+
+<!-- GIFT 3 LOVE LETTER -->
+
+<div class="page" id="gift3">
+<h1>For You 💞</h1>
+<div class="box">
+<p>You make my ordinary days magical ✨</p>
+<p>Your smile is my favorite notification ❤️</p>
+<p>I don't need a perfect world, I just need you in my world 🌎</p>
+<p>Forever yours 💖</p>
+</div>
+<br>
+<button onclick="show('yesPage')">Back</button>
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
